@@ -26,9 +26,18 @@ func init() {
 type Option func(*config)
 
 type config struct {
-	level       zapcore.Level
-	encoding    string
-	timeFormat  string
+	level      zapcore.Level
+	encoding   string
+	timeFormat string
+	// Encoder key names: configurable so consumers can match whatever shape
+	// their log pipeline expects (e.g. log/slog's time/level/msg). OmitKey
+	// drops the field from the output entirely.
+	timeKey     string
+	levelKey    string
+	messageKey  string
+	callerKey   string
+	nameKey     string
+	stacktrace  string
 	output      zapcore.WriteSyncer
 	errorOutput zapcore.WriteSyncer
 	// explicitErrorOutput records whether the caller set WithErrorOutput;
@@ -110,4 +119,36 @@ func WithDevelopment(enabled bool) Option {
 			c.level = zapcore.DebugLevel
 		}
 	}
+}
+
+// --- encoder key options ---
+
+// WithTimeKey renames the timestamp field of every log line.
+func WithTimeKey(k string) Option {
+	return func(c *config) { c.timeKey = k }
+}
+
+// WithLevelKey renames the level field of every log line.
+func WithLevelKey(k string) Option {
+	return func(c *config) { c.levelKey = k }
+}
+
+// WithMessageKey renames the message field of every log line.
+func WithMessageKey(k string) Option {
+	return func(c *config) { c.messageKey = k }
+}
+
+// WithCallerKey renames (or, with zapcore.OmitKey, drops) the caller field.
+func WithCallerKey(k string) Option {
+	return func(c *config) { c.callerKey = k }
+}
+
+// WithNameKey renames (or, with zapcore.OmitKey, drops) the logger-name field.
+func WithNameKey(k string) Option {
+	return func(c *config) { c.nameKey = k }
+}
+
+// WithStacktraceKey renames the stacktrace field emitted for fatal entries.
+func WithStacktraceKey(k string) Option {
+	return func(c *config) { c.stacktrace = k }
 }

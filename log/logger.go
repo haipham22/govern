@@ -17,6 +17,12 @@ func New(opts ...Option) *zap.SugaredLogger {
 		level:       zapcore.InfoLevel,
 		encoding:    "console",
 		timeFormat:  DefaultTimeFormat,
+		timeKey:     "ts",
+		levelKey:    "level",
+		messageKey:  "msg",
+		nameKey:     "logger",
+		callerKey:   "caller",
+		stacktrace:  "stacktrace",
 		output:      zapcore.AddSync(os.Stdout),
 		errorOutput: zapcore.AddSync(os.Stderr),
 	}
@@ -26,13 +32,13 @@ func New(opts ...Option) *zap.SugaredLogger {
 	}
 
 	encoderConfig := zapcore.EncoderConfig{
-		TimeKey:        "ts",
-		LevelKey:       "level",
-		NameKey:        "logger",
-		CallerKey:      "caller",
+		TimeKey:        cfg.timeKey,
+		LevelKey:       cfg.levelKey,
+		NameKey:        cfg.nameKey,
+		CallerKey:      cfg.callerKey,
 		FunctionKey:    zapcore.OmitKey,
-		MessageKey:     "msg",
-		StacktraceKey:  "stacktrace",
+		MessageKey:     cfg.messageKey,
+		StacktraceKey:  cfg.stacktrace,
 		LineEnding:     zapcore.DefaultLineEnding,
 		EncodeLevel:    zapcore.CapitalLevelEncoder,
 		EncodeTime:     zapcore.ISO8601TimeEncoder,

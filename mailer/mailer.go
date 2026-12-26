@@ -48,7 +48,7 @@ func (m *Mailer) Send(ctx context.Context, from, to string, msg []byte) error {
 	if err != nil {
 		return err
 	}
-	defer c.Close()
+	defer func() { _ = c.Close() }()
 
 	if m.cfg.Username != "" {
 		if err := c.Auth(smtp.PlainAuth("", m.cfg.Username, m.cfg.Password, m.cfg.Host)); err != nil {

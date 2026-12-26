@@ -1066,7 +1066,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-go@v3
         with:
-          go-version: '1.23'
+          go-version: '1.26'
       - run: make deps
       - run: make lint
       - run: make test
@@ -1078,7 +1078,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-go@v3
         with:
-          go-version: '1.23'
+          go-version: '1.26'
       - run: go install github.com/securecodewarrior/go-analysis@latest
       - run: go-analysis -enable-all
 ```

@@ -22,11 +22,12 @@ go get github.com/haipham22/govern
 | [`graceful`](./graceful/)                   | Goroutine and process management with graceful shutdown      |
 | [`healthcheck`](./healthcheck/)             | Health check registry for liveness/readiness probes          |
 | [`http/client`](./http/client/)             | Outbound HTTP client: retries, request-id propagation, JSON helpers |
+| [`mailer`](./mailer/)                       | SMTP delivery: auth, implicit TLS/STARTTLS, HTML message builder |
 | [`s3`](./s3/)                               | S3-compatible object storage (AWS SDK v2): upload, download, presign, remove |
 
 ## Removed (2026-11-21)
 
-`mq`, `cron`, `events`, `outbox`, `database`, `mailer`, `metrics`, `otlp`, `http server/jwt/request` — unused by the consumer project; recover from git history if ever needed.
+`mq`, `cron`, `events`, `outbox`, `database`, `metrics`, `otlp`, `http server/jwt/request` — unused by the consumer project; recover from git history if ever needed.
 
 ## Quick Start
 

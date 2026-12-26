@@ -19,7 +19,7 @@ pre-commit install
 
 ## Requirements
 
-- Go 1.25+
+- Go 1.26+
 - make (optional, for makefiles)
 - golangci-lint (for linting)
 - pre-commit (optional, for git hooks)

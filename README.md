@@ -57,7 +57,7 @@ For detailed documentation, see the `docs/` directory:
 
 ## Requirements
 
-- Go 1.25 or 1.26
+- Go 1.26+
 
 ## Development
 
